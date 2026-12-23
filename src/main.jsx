@@ -11,6 +11,7 @@ const icons = {
   mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
   ads: 'M4 11v4h4l9 4V7l-9 4H4zm4 4 2 5m10-7h2',
   web: 'M3 5h18v14H3zM3 9h18m-13 4h8',
+  arrowRight: 'M4 12h16M13 5l7 7-7 7',
   arrow: 'M6 18 18 6M8 6h10v10',
 }
 
@@ -249,7 +250,7 @@ function ContactForm() {
       <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} readOnly={pending} /></label>
       <label>Zpráva<textarea name="message" rows={5} placeholder="S čím vám můžu pomoct?" required maxLength={3000} readOnly={pending} /></label>
       <button className="button contact-button" disabled={pending}>
-        {pending ? 'Odesílám…' : 'Odeslat zprávu'} <Icon name="arrow" />
+        {pending ? 'Odesílám…' : 'Odeslat zprávu'} <Icon name="arrowRight" />
       </button>
       <div role="status">
         {status === 'invalid' && 'Vyplňte prosím jméno i zprávu.'}
@@ -268,7 +269,7 @@ function App() {
         <nav aria-label="Hlavní navigace">
           <a href="#sluzby">Služby</a>
           <a href="#o-mne">O mně</a>
-          <a className="nav-contact" href="#kontakt">Kontakt <Icon name="arrow" /></a>
+          <a href="#kontakt">Kontakt</a>
         </nav>
       </div>
     </header>

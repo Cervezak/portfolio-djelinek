@@ -23,7 +23,7 @@ p { line-height: 1.65; }
 .skip { position: fixed; top: 10px; left: 10px; transform: translateY(-160%); padding: 12px; background: white; z-index: 2; }
 .skip:focus { transform: none; }
 .site-header { border-bottom: 1px solid var(--line); }
-.header-inner, nav, .brand, .nav-contact, .identity, .actions, .button, .report-header, .report-title, .axis, .footer {
+.header-inner, nav, .brand, .identity, .actions, .button, .report-header, .report-title, .axis, .footer {
   display: flex;
   align-items: center;
 }
@@ -33,8 +33,6 @@ p { line-height: 1.65; }
 .brand span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: var(--peach); font-size: .8rem; }
 nav { gap: clamp(13px, 3vw, 35px); font-size: .93rem; font-weight: 700; }
 nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav-contact { gap: 8px; }
-.nav-contact svg { width: 15px; height: 15px; }
 
 .hero {
   display: grid;
@@ -182,7 +180,6 @@ h1 em { display: block; font-style: normal; color: #69499b; }
   .brand { gap: 7px; font-size: .9rem; }
   .brand span { width: 29px; height: 29px; }
   nav { gap: 11px; font-size: .83rem; }
-  .nav-contact svg { display: none; }
   .about { grid-template-columns: 1fr; }
   .service-tabs button { gap: 6px; padding-inline: 7px; font-size: .82rem; }
   .contact-panel form { grid-template-columns: minmax(0, 1fr); }
