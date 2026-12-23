@@ -198,7 +198,6 @@ function Services() {
 }
 
 function ContactForm() {
-  const dialog = useRef(null)
   const [status, setStatus] = useState('')
   const endpoint = 'https://formspree.io/f/mbgypavd'
   const pending = status === 'pending'
@@ -228,29 +227,36 @@ function ContactForm() {
     }
   }
 
-  return <>
-    <button className="button contact-button" aria-haspopup="dialog" onClick={() => {
-      if (!pending) setStatus('')
-      dialog.current.showModal()
-    }}>Napište mi <Icon name="arrow" /></button>
-    <dialog ref={dialog} className="contact-dialog" id="contact-form" aria-labelledby="form-title">
-      <button className="dialog-close" type="button" aria-label="Zavřít" onClick={() => dialog.current.close()}>×</button>
+  if (status === 'sent') {
+    return <div className="contact-panel contact-success" id="contact-form">
+      <div role="status">
+        <h2 id="form-title">Zpráva byla odeslána</h2>
+        <p>Děkuji za zprávu. Ozvu se vám na uvedený e-mail.</p>
+      </div>
+      <button type="button" className="contact-close" autoFocus
+        aria-label="Zavřít potvrzení a otevřít nový formulář"
+        onClick={() => setStatus('new')}>×</button>
+    </div>
+  }
+
+  return <div className="contact-panel" id="contact-form">
+    <div>
       <h2 id="form-title">Napište mi</h2>
-      <form action={endpoint} method="post" onSubmit={submit} onInput={() => setStatus('')}>
-        <label>Jméno<input name="name" autoComplete="name" required maxLength={100} readOnly={pending} /></label>
-        <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} readOnly={pending} /></label>
-        <label>Zpráva<textarea name="message" rows={5} placeholder="S čím vám můžu pomoct?" required maxLength={3000} readOnly={pending} /></label>
-        <button className="button contact-button" disabled={pending}>
-          {pending ? 'Odesílám…' : 'Odeslat zprávu'} <Icon name="arrow" />
-        </button>
-        <div role="status">
-          {status === 'invalid' && 'Vyplňte prosím jméno i zprávu.'}
-          {status === 'sent' && 'Děkuji za zprávu. Ozvu se vám na uvedený e-mail.'}
-          {status === 'error' && 'Odeslání se nepodařilo potvrdit. Zkuste to prosím znovu.'}
-        </div>
-      </form>
-    </dialog>
-  </>
+      <p>Rád vám pomůžu vyřešit konkrétní problém nebo navrhnu, co zlepšit na webu, v kampaních či mailingu.</p>
+    </div>
+    <form action={endpoint} method="post" aria-labelledby="form-title" onSubmit={submit} onInput={() => setStatus('')}>
+      <label>Jméno<input name="name" autoComplete="name" autoFocus={status === 'new'} required maxLength={100} readOnly={pending} /></label>
+      <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} readOnly={pending} /></label>
+      <label>Zpráva<textarea name="message" rows={5} placeholder="S čím vám můžu pomoct?" required maxLength={3000} readOnly={pending} /></label>
+      <button className="button contact-button" disabled={pending}>
+        {pending ? 'Odesílám…' : 'Odeslat zprávu'} <Icon name="arrow" />
+      </button>
+      <div role="status">
+        {status === 'invalid' && 'Vyplňte prosím jméno i zprávu.'}
+        {status === 'error' && 'Odeslání se nepodařilo potvrdit. Zkuste to prosím znovu.'}
+      </div>
+    </form>
+  </div>
 }
 
 function App() {
@@ -297,11 +303,8 @@ function App() {
           </ol>
         </div>
       </section>
-      <section className="wrap contact" id="kontakt">
-        <div className="contact-panel">
-          <div><h2>S čím vám můžu pomoct?</h2><p>Rád vám pomůžu vyřešit konkrétní problém nebo navrhnu, co zlepšit na webu, v kampaních či mailingu.</p></div>
-          <ContactForm />
-        </div>
+      <section className="wrap contact" id="kontakt" aria-labelledby="form-title">
+        <ContactForm />
       </section>
     </main>
     <footer className="wrap footer"><span>© {new Date().getFullYear()} David Jelínek</span><a href="#uvod">Zpět nahoru ↑</a></footer>
