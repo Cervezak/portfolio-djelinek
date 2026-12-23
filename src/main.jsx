@@ -4,8 +4,6 @@ import { Analytics } from '@vercel/analytics/react'
 import './style.css'
 
 const portrait = '/david-jelinek.png'
-const email = import.meta.env.VITE_CONTACT_EMAIL?.trim()
-const contact = email ? `mailto:${email}` : 'https://djelinek.tech/#contact-form'
 const video = import.meta.env.VITE_MAILING_VIDEO_URL?.trim()
 
 const icons = {
@@ -199,6 +197,62 @@ function Services() {
   </section>
 }
 
+function ContactForm() {
+  const dialog = useRef(null)
+  const [status, setStatus] = useState('')
+  const endpoint = 'https://formspree.io/f/mbgypavd'
+  const pending = status === 'pending'
+
+  async function submit(event) {
+    event.preventDefault()
+    if (pending) return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = data.get('name').trim()
+    const message = data.get('message').trim()
+    if (!name || !message) {
+      setStatus('invalid')
+      return
+    }
+    setStatus('pending')
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body: data, headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000)
+      })
+      if (!response.ok) throw new Error()
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return <>
+    <button className="button contact-button" aria-haspopup="dialog" onClick={() => {
+      if (!pending) setStatus('')
+      dialog.current.showModal()
+    }}>Napište mi <Icon name="arrow" /></button>
+    <dialog ref={dialog} className="contact-dialog" id="contact-form" aria-labelledby="form-title">
+      <button className="dialog-close" type="button" aria-label="Zavřít" onClick={() => dialog.current.close()}>×</button>
+      <h2 id="form-title">Napište mi</h2>
+      <form action={endpoint} method="post" onSubmit={submit} onInput={() => setStatus('')}>
+        <label>Jméno<input name="name" autoComplete="name" required maxLength={100} readOnly={pending} /></label>
+        <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} readOnly={pending} /></label>
+        <label>Zpráva<textarea name="message" rows={5} placeholder="S čím vám můžu pomoct?" required maxLength={3000} readOnly={pending} /></label>
+        <button className="button contact-button" disabled={pending}>
+          {pending ? 'Odesílám…' : 'Odeslat zprávu'} <Icon name="arrow" />
+        </button>
+        <div role="status">
+          {status === 'invalid' && 'Vyplňte prosím jméno i zprávu.'}
+          {status === 'sent' && 'Děkuji za zprávu. Ozvu se vám na uvedený e-mail.'}
+          {status === 'error' && 'Odeslání se nepodařilo potvrdit. Zkuste to prosím znovu.'}
+        </div>
+      </form>
+    </dialog>
+  </>
+}
+
 function App() {
   return <>
     <a className="skip" href="#uvod">Přeskočit na obsah</a>
@@ -246,7 +300,7 @@ function App() {
       <section className="wrap contact" id="kontakt">
         <div className="contact-panel">
           <div><h2>S čím vám můžu pomoct?</h2><p>Rád vám pomůžu vyřešit konkrétní problém nebo navrhnu, co zlepšit na webu, v kampaních či mailingu.</p></div>
-          <a className="button contact-button" href={contact}>Napište mi <Icon name="arrow" /></a>
+          <ContactForm />
         </div>
       </section>
     </main>

@@ -19,7 +19,7 @@ Importujte repozitář jako projekt s předvolbou Vite. Příkaz sestavení je `
 
 ## Kontakt a video
 
-- `VITE_CONTACT_EMAIL` nastaví e-mail pro kontaktní tlačítko. Bez něj tlačítko vede na kontaktní formulář stávajícího webu. Před případným přesměrováním domény `djelinek.tech` nastavte e-mail, aby odkaz nepřišel o funkční cíl.
+- Formulář „Napište mi“ odesílá zprávy přímo přes Formspree. Doručovací adresu spravujte pouze ve Formspree. Veřejný identifikátor formuláře je v komponentě ContactForm.
 - `VITE_MAILING_VIDEO_URL` je volitelná přímá URL na MP4 nebo WebM. Soubor lze také vložit do `public/` a zadat např. `/mailing.mp4`. Bez URL se přehrávač skryje. Námět na krátkou ukázku: návrh šablony → výběr segmentu → nastavení automatizace → vyhodnocení kampaně.
 
 Proměnné vložte lokálně do `.env.local` nebo do nastavení na Vercelu. Po změně vytvořte nové sestavení. Metriky v úvodním reportu jsou ilustrační.
